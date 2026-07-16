@@ -400,3 +400,6 @@ If you find a bug or have suggestions for improvement, feel free to fork the rep
 # 📄 License
 
 This project is created for educational and learning purposes.
+=======
+# Team22_cohort_2026
+>>>>>>> ce85485d6b17d2bdd5cddd7fe427f869226c6e8d
