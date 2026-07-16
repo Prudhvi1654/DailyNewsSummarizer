@@ -1,37 +1,36 @@
 # 📰 Daily News Summarizer
 
-An AI-powered web application that summarizes lengthy news articles into short, meaningful summaries using a locally running Large Language Model (LLM).
+An AI-powered web application that summarizes lengthy news articles into concise, meaningful summaries using a locally running Large Language Model (LLM).
 
-This project uses **Flask** for the backend, **React + Vite** for the frontend, **Ollama** to run the **Qwen2.5** model locally, and **LoRA (Low-Rank Adaptation)** for fine-tuning with custom news datasets.
-
----
-
-# Project Overview
-
-Reading long news articles takes time.
-
-This application allows users to paste any news article into the website and instantly receive a concise AI-generated summary.
-
-Everything runs locally using Ollama, which means your data stays on your own computer.
+The application uses **React** for the frontend, **Flask** for the backend, **Ollama** to run the **Qwen2.5** model locally, and supports **LoRA fine-tuning** for customizing the model with your own news dataset.
 
 ---
 
-# Features
+# 📖 Overview
 
-- Modern React UI
-- AI-powered News Summarization
-- Flask REST API
-- Local LLM using Ollama
-- Qwen2.5 Model
-- LoRA Fine-tuning Support
-- Responsive Design
-- Error Handling
-- Copy Summary Button
-- Dark Theme UI
+Reading long news articles can be time-consuming.
+
+This application allows users to paste a news article into a simple web interface and instantly receive a short AI-generated summary.
+
+Since the model runs locally through Ollama, your data never leaves your computer, ensuring privacy and fast response times.
 
 ---
 
-# Technologies Used
+# ✨ Features
+
+- 📰 AI-powered News Summarization
+- ⚡ Fast Local Inference using Ollama
+- 🤖 Qwen2.5 Large Language Model
+- 🎯 LoRA Fine-tuning Support
+- 🌐 Flask REST API
+- 💻 Modern React + Vite Frontend
+- 📋 Copy Summary with One Click
+- 🌙 Responsive Dark Theme
+- ❗ Proper Error Handling
+
+---
+
+# 🛠️ Tech Stack
 
 ## Frontend
 
@@ -46,23 +45,22 @@ Everything runs locally using Ollama, which means your data stays on your own co
 - Flask
 - Flask-CORS
 
-## AI Technologies
+## AI & Machine Learning
 
 - Ollama
 - Qwen2.5
-- LoRA
 - Transformers
 - PEFT
+- LoRA
 - PyTorch
 
 ---
 
-# Project Structure
+# 📁 Project Structure
 
-```
+```text
 DailyNewsSummarizer/
 
-│
 ├── backend/
 │   ├── app.py
 │   ├── summarizer.py
@@ -88,51 +86,43 @@ DailyNewsSummarizer/
 │   └── vite.config.js
 │
 ├── outputs/
-│
 ├── screenshots/
-│
+├── README.md
 ├── QUICKSTART.md
-├── LORA_FINETUNING_GUIDE.md
-└── README.md
+└── LORA_FINETUNING_GUIDE.md
 ```
 
 ---
 
-# Project Workflow
+# ⚙️ How It Works
 
-```
-User
-
-↓
-
-Frontend (React)
-
-↓
-
-Flask Backend
-
-↓
-
-Ollama
-
-↓
-
-Qwen2.5 Model
-
-↓
-
-Generated Summary
-
-↓
-
-Frontend Display
+```text
+             User
+               │
+               ▼
+      React Frontend
+               │
+               ▼
+        Flask REST API
+               │
+               ▼
+            Ollama
+               │
+               ▼
+       Qwen2.5 LLM Model
+               │
+               ▼
+      Generated Summary
+               │
+               ▼
+      Displayed in Browser
 ```
 
 ---
 
-# Installation
+# 🚀 Getting Started
 
-## Clone Repository
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/DailyNewsSummarizer.git
@@ -142,7 +132,7 @@ cd DailyNewsSummarizer
 
 ---
 
-## Install Python Packages
+## 2. Install Backend Dependencies
 
 ```bash
 pip install -r backend/requirements.txt
@@ -150,7 +140,7 @@ pip install -r backend/requirements.txt
 
 ---
 
-## Install Frontend Packages
+## 3. Install Frontend Dependencies
 
 ```bash
 cd frontend
@@ -160,13 +150,13 @@ npm install
 
 ---
 
-# Install Ollama
+## 4. Install Ollama
 
 Download and install Ollama from:
 
 https://ollama.com
 
-Verify installation:
+Verify the installation:
 
 ```bash
 ollama --version
@@ -174,7 +164,7 @@ ollama --version
 
 ---
 
-# Download Qwen2.5 Model
+## 5. Download the Qwen2.5 Model
 
 ```bash
 ollama pull qwen2.5
@@ -182,11 +172,9 @@ ollama pull qwen2.5
 
 ---
 
-# Running the Project
+# ▶️ Running the Application
 
-## Terminal 1
-
-Backend
+## Start the Backend
 
 ```bash
 cd backend
@@ -194,7 +182,7 @@ cd backend
 python app.py
 ```
 
-Runs on
+Backend URL
 
 ```
 http://127.0.0.1:5000
@@ -202,9 +190,9 @@ http://127.0.0.1:5000
 
 ---
 
-## Terminal 2
+## Start the Frontend
 
-Frontend
+Open another terminal.
 
 ```bash
 cd frontend
@@ -212,13 +200,13 @@ cd frontend
 npm run dev
 ```
 
-Runs on
+Frontend URL
 
 ```
 http://localhost:5173
 ```
 
-Open
+Open the browser and visit:
 
 ```
 http://localhost:5173
@@ -226,15 +214,25 @@ http://localhost:5173
 
 ---
 
-# Dataset
+# 📝 Using the Application
 
-Training data is stored inside
+1. Open the web application.
+2. Paste a news article into the text box.
+3. Click **Generate Summary**.
+4. Wait a few seconds.
+5. Read or copy the generated summary.
 
-```
+---
+
+# 📊 Dataset
+
+The training dataset is stored inside:
+
+```text
 dataset/news.csv
 ```
 
-Example
+Example:
 
 ```csv
 article,summary
@@ -244,9 +242,11 @@ Long News Article...,Short Summary...
 
 ---
 
-# Preparing Dataset
+# 🧠 LoRA Fine-Tuning
 
-Convert CSV into JSON format.
+## Step 1: Prepare Dataset
+
+Convert the CSV dataset into JSONL format.
 
 ```bash
 python fine_tuning/prepare_dataset.py
@@ -260,27 +260,22 @@ train.jsonl
 
 ---
 
-# LoRA Fine-Tuning
-
-Fine-tune the model
+## Step 2: Train the Model
 
 ```bash
 python fine_tuning/train.py
 ```
 
-Generated files
+Generated adapter files:
 
 ```
 adapter_model.safetensors
-
 adapter_config.json
-
 tokenizer.json
-
 tokenizer_config.json
 ```
 
-These files are stored inside
+These files are stored inside:
 
 ```
 outputs/
@@ -288,85 +283,120 @@ outputs/
 
 ---
 
-# Why Google Colab?
+# ☁️ Why Use Google Colab?
 
-LoRA training requires a GPU.
+Training an LLM requires a GPU.
 
-Many laptops do not have enough RAM or GPU memory.
+Most personal laptops don't have enough GPU memory for efficient training.
 
-Google Colab provides a free GPU, making training much faster.
+Google Colab provides a free GPU that significantly speeds up LoRA fine-tuning.
 
 Workflow:
 
+```text
 Dataset
 
-↓
+      │
+
+      ▼
 
 Google Colab
 
-↓
+      │
+
+      ▼
 
 LoRA Training
 
-↓
+      │
+
+      ▼
 
 Download Adapter Files
 
-↓
+      │
 
-Place inside outputs/
+      ▼
 
-↓
+Place in outputs/
+
+      │
+
+      ▼
 
 Use with Ollama
+```
 
 ---
 
-# Screenshots
+# 📸 Screenshots
 
-Include these screenshots
+Add screenshots for:
 
 - Project Structure
-- Ollama Installed
-- Qwen2.5 Download
+- Ollama Installation
+- Downloading Qwen2.5
 - Dataset
 - JSON Dataset
 - LoRA Training
-- Training Complete
+- Training Completed
 - Outputs Folder
 - Home Page
 - Generated Summary
 
+Example:
+
+```text
+screenshots/
+
+home.png
+
+summary.png
+
+training.png
+
+dataset.png
+```
+
 ---
 
-# Future Enhancements
+# 📌 Future Improvements
 
-- Live News API
-- Multiple Language Support
-- PDF Summarization
-- User Login
-- Save History
-- Export Summary
-- Voice Input
-- Mobile App
+- 🌍 Multi-language Summarization
+- 📰 Live News API Integration
+- 📄 PDF Summarization
+- 👤 User Authentication
+- 💾 Save Summary History
+- 📥 Export Summary as PDF
+- 🎤 Voice Input
+- 📱 Mobile Application
 
 ---
 
-# Learning Outcomes
+# 📚 Learning Outcomes
 
-This project demonstrates
+This project helped in understanding:
 
 - React Development
-- Flask APIs
-- REST Architecture
+- Flask REST APIs
+- Client-Server Architecture
 - Ollama Integration
 - Prompt Engineering
-- LoRA Fine-tuning
+- Local LLM Deployment
+- LoRA Fine-Tuning
 - Dataset Preparation
-- Local AI Deployment
+- PEFT (Parameter-Efficient Fine-Tuning)
 
 ---
 
-# License
+# 🤝 Contributing
 
-This project is created for educational purposes.
+Contributions are welcome!
+
+If you find a bug or have suggestions for improvement, feel free to fork the repository and submit a pull request.
+
+---
+
+# 📄 License
+
+This project is created for educational and learning purposes.
