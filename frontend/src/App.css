@@ -909,6 +909,104 @@ section:not(.hero) {
   color: var(--text-3);
 }
 
+.trending__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.news-card__summary {
+  color: var(--text-2);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.news-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.news-card__action {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.news-card__action:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.news-card--loading .placeholder {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: 999px;
+}
+
+.placeholder--line {
+  height: 14px;
+  width: 82%;
+  margin-bottom: 10px;
+}
+
+.placeholder--short {
+  height: 12px;
+  width: 60%;
+  margin-bottom: 10px;
+}
+
+.placeholder--tiny {
+  height: 10px;
+  width: 35%;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.news-card--empty {
+  min-height: 220px;
+  justify-content: center;
+}
+
+.news-card__error {
+  color: #E5717A;
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.82rem;
+  margin-bottom: 18px;
+}
+
+.desk__helper {
+  font-size: 0.84rem;
+  color: var(--text-3);
+  line-height: 1.6;
+  margin: 0;
+}
+
 @media (max-width: 860px) {
   .masthead__nav {
     display: none;
@@ -943,5 +1041,14 @@ section:not(.hero) {
 
   .btn {
     width: 100%;
+  }
+
+  .news-card__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trending__toolbar {
+    align-items: flex-start;
   }
 }
