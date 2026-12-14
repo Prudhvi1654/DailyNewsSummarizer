@@ -4,6 +4,18 @@ const THEME_KEY = 'dns-theme';
 const WORDS_PER_MINUTE = 200;
 const TOPICS = ['All', 'Markets', 'Technology', 'Climate', 'Sports', 'Health', 'Business'];
 
+function apiUrl(path) {
+  const configuredBase = import.meta.env.VITE_API_BASE_URL?.trim();
+  return `${configuredBase ? configuredBase.replace(/\/$/, '') : ''}${path}`;
+}
+
+function fetchErrorMessage(error, fallback) {
+  if (error instanceof TypeError || error?.message === 'Failed to fetch') {
+    return 'Unable to connect to the server. Please refresh and try again.';
+  }
+  return error?.message || fallback;
+}
+
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'dark';
   const saved = window.localStorage.getItem(THEME_KEY);
@@ -185,8 +197,7 @@ function NewsSummarizer() {
       try {
         setTrendingLoading(true);
         setTrendingError('');
-        const endpoint = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000';
-        const response = await fetch(`${endpoint}/trending-news`);
+        const response = await fetch(apiUrl('/trending-news'));
         const data = await response.json();
 
         if (!isMounted) return;
@@ -208,7 +219,7 @@ function NewsSummarizer() {
       } catch (err) {
         if (!isMounted) return;
         setTrendingArticles([]);
-        setTrendingError(err.message || 'Unable to load trending news. Please try again.');
+        setTrendingError(fetchErrorMessage(err, 'Unable to load trending news. Please try again.'));
         setRefreshStatus('Unable to refresh trending news.');
       } finally {
         if (isMounted) {
@@ -244,8 +255,7 @@ function NewsSummarizer() {
     try {
       setTrendingLoading(true);
       setTrendingError('');
-      const endpoint = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000';
-      const response = await fetch(`${endpoint}/trending-news`);
+      const response = await fetch(apiUrl('/trending-news?refresh=1'));
       const data = await response.json();
 
       if (!response.ok) {
@@ -264,7 +274,7 @@ function NewsSummarizer() {
       }
     } catch (err) {
       setTrendingArticles([]);
-      setTrendingError(err.message || 'Unable to load trending news. Please try again.');
+      setTrendingError(fetchErrorMessage(err, 'Unable to load trending news. Please try again.'));
       setRefreshStatus('Unable to refresh trending news.');
     } finally {
       setTrendingLoading(false);
@@ -323,8 +333,7 @@ function NewsSummarizer() {
     setCopyDisabled(true);
 
     try {
-      const endpoint = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:5000';
-      const response = await fetch(`${endpoint}/summarize`, {
+      const response = await fetch(apiUrl('/summarize'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -341,7 +350,7 @@ function NewsSummarizer() {
 
       setSummary(data.summary || '');
     } catch (err) {
-      setError(err.message || 'Unable to summarize this article.');
+      setError(fetchErrorMessage(err, 'Unable to summarize this article.'));
     } finally {
       setLoading(false);
     }
